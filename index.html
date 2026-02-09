@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Kaily ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(#fff4f4, #ffeaea);
+  color: #6b2c2c;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2.2em;
+}
+
+/* 💕 Layout principal */
+.love-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* Texto */
+.text-side {
+  flex: 1;
+}
+
+.letter {
+  background: rgba(255,255,255,0.9);
+  padding: 26px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+  line-height: 1.7;
+  font-size: 1.1em;
+}
+
+.counter {
+  margin-top: 20px;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+/* 🌳 Árbol */
+.tree-side {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.tree {
+  position: relative;
+  width: 320px;
+  height: 420px;
+}
+
+/* Tronco */
+.trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 180px;
+  background: linear-gradient(#8b4a32, #6f3826);
+  border-radius: 25px;
+  z-index: 2;
+}
+
+/* Copa */
+.heart-canopy {
+  position: absolute;
+  bottom: 160px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 230px;
+}
+
+/* Hojas */
+.heart-leaf {
+  position: absolute;
+  font-size: 18px;
+  color: #ff4d6d;
+  opacity: .95;
+}
+
+/* Corazones cayendo */
+.falling-heart {
+  position: absolute;
+  top: 150px;
+  font-size: 16px;
+  animation: fall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) scale(.8);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(260px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .love-layout {
+    flex-direction: column;
+  }
+
+  .tree {
+    margin-top: 30px;
+  }
+}
+
+footer {
+  text-align: center;
+  margin-top: 40px;
+  font-size: .9em;
+  opacity: .8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Para el amor de mi vida 💖</h1>
+
+  <div class="love-layout">
+
+    <!-- Texto -->
+    <div class="text-side">
+      <div class="letter">
+        Si pudiera elegir un lugar seguro, sería a tu lado.<br><br>
+        Desde el día en que te conocí, el tiempo dejó de correr
+        como reloj y empezó a latir como corazón.<br><br>
+        Mi amor por ti crece como este árbol:
+        firme en la raíz, eterno en cada hoja.
+      </div>
+
+      <div class="counter" id="counter"></div>
+    </div>
+
+    <!-- Árbol -->
+    <div class="tree-side">
+      <div class="tree">
+        <div class="heart-canopy" id="canopy"></div>
+        <div class="trunk"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>— Siempre contigo, Kaily ❤️</footer>
+</div>
+
+<script>
+/* 💘 Fecha en que la conociste */
+const startDate = new Date("2025-09-05T00:00:00");
+
+function updateCounter() {
+  const now = new Date();
+  let diff = now - startDate;
+
+  if (diff < 0) {
+    document.getElementById("counter").innerHTML =
+      "Nuestra historia aún estaba por comenzar… ✨";
+    return;
+  }
+
+  const s = Math.floor(diff / 1000) % 60;
+  const m = Math.floor(diff / 60000) % 60;
+  const h = Math.floor(diff / 3600000) % 24;
+  const d = Math.floor(diff / 86400000);
+
+  document.getElementById("counter").innerHTML =
+    `Mi amor por ti comenzó hace…<br>
+     ${d} días ${h} horas ${m} minutos ${s} segundos`;
+}
+
+setInterval(updateCounter, 1000);
+updateCounter();
+
+/* 🌸 Crear copa en forma de corazón */
+const canopy = document.getElementById("canopy");
+
+for (let i = 0; i < 120; i++) {
+  const leaf = document.createElement("div");
+  leaf.className = "heart-leaf";
+  leaf.innerHTML = "❤️";
+
+  const t = Math.random() * Math.PI * 2;
+  const r = Math.sqrt(Math.random());
+
+  const x = 16 * Math.pow(Math.sin(t), 3);
+  const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t)
+            - 2 * Math.cos(3*t) - Math.cos(4*t));
+
+  leaf.style.left = 130 + x * 7 * r + "px";
+  leaf.style.top  = 110 + y * 7 * r + "px";
+  leaf.style.fontSize = (14 + Math.random()*8) + "px";
+
+  canopy.appendChild(leaf);
+}
+
+/* ❤️ Corazones cayendo */
+function dropHeart() {
+  const h = document.createElement("div");
+  h.className = "falling-heart";
+  h.innerHTML = "❤️";
+  h.style.left = (48 + Math.random()*6) + "%";
+  h.style.animationDuration = (3 + Math.random()*3) + "s";
+  document.querySelector(".tree").appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}
+
+setInterval(dropHeart, 450);
+</script>
+
+</body>
+</html>
